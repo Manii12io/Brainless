@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://bk2vxk3fl4dlc"]
+
+[ext_resource type="Script" uid="uid://c2vem4bp0ficp" path="res://scripts/basic_platform.gd" id="1_sb42f"]
+[ext_resource type="Texture2D" uid="uid://btofa7nr1hvty" path="res://sprites/shell.png" id="2_sb42f"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8y80q"]
+custom_solver_bias = 1.0
+radius = 4.901963
+height = 19.607834
+
+[node name="shell" type="StaticBody2D"]
+script = ExtResource("1_sb42f")
+metadata/_custom_type_script = "uid://c2vem4bp0ficp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-33, 15)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_8y80q")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-33.000004, 15)
+rotation = 1.5707964
+scale = Vector2(1.02, 1.02)
+shape = SubResource("CapsuleShape2D_8y80q")
+
+[node name="Shell" type="Sprite2D" parent="."]
+position = Vector2(-33, 15)
+texture = ExtResource("2_sb42f")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

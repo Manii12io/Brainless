@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://s3oovt61qd8s"]
+
+[ext_resource type="Script" uid="uid://c2vem4bp0ficp" path="res://scripts/basic_platform.gd" id="1_tgo23"]
+[ext_resource type="Texture2D" uid="uid://ccfsoq80r7psg" path="res://sprites/normal platform.png" id="2_tgo23"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tgo23"]
+custom_solver_bias = 1.0
+radius = 2.970297
+height = 15.841585
+
+[node name="basic_platform" type="StaticBody2D"]
+position = Vector2(-13, -13)
+script = ExtResource("1_tgo23")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-35, 14)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_tgo23")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-35, 14)
+rotation = 1.5707964
+scale = Vector2(1.01, 1.01)
+shape = SubResource("CapsuleShape2D_tgo23")
+
+[node name="NormalPlatform" type="Sprite2D" parent="."]
+position = Vector2(-35, 14)
+texture = ExtResource("2_tgo23")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

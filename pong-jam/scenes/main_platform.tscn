@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://p4e778yebqxi"]
+
+[ext_resource type="PackedScene" uid="uid://p4e778yebqxi" path="res://scenes/main_platform.tscn" id="1_mogad"]
+
+[node name="main platform" instance=ExtResource("1_mogad")]
+position = Vector2(405, -349)

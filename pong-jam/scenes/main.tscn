@@ -1,0 +1,118 @@
+[gd_scene load_steps=15 format=3 uid="uid://drgo4vqm45ydh"]
+
+[ext_resource type="PackedScene" uid="uid://cl2npb2u2v0x5" path="res://scenes/text.tscn" id="1_choun"]
+[ext_resource type="PackedScene" uid="uid://bqud0i4o1eeq7" path="res://scenes/player_platform.tscn" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cr42yc3qv5inx" path="res://scenes/wall.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bs2a5jeoa2a57" path="res://scenes/ball.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dcooxk6aa40mg" path="res://scenes/trophy.tscn" id="2_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://s3oovt61qd8s" path="res://scenes/basic_platform.tscn" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://bhemrtox0okqf" path="res://scripts/game_manger.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bugrbt2aqjv3e" path="res://scenes/detector.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://c8yw2lcbhmqyk" path="res://scenes/charcter.tscn" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://djhwrt5v2dg33" path="res://scenes/basic_platform_dash.tscn" id="11_eb6dy"]
+[ext_resource type="Script" uid="uid://cu7ubic6j5ml4" path="res://scripts/detector_2.gd" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://d0r5avobm11f5" path="res://scenes/basic_platform_double_jump.tscn" id="13_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://dfyhm6mte6j44" path="res://scenes/basic_platform_launch.tscn" id="13_trceg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(774.5, 21.5)
+
+[node name="main" type="Node2D"]
+position = Vector2(600.0001, 1536)
+
+[node name="text" parent="." instance=ExtResource("1_choun")]
+offset_left = 55.999878
+offset_top = -59.0
+offset_right = 438.99988
+offset_bottom = 153.0
+theme_override_font_sizes/normal_font_size = 70
+text = "3"
+
+[node name="trophy" parent="." instance=ExtResource("2_ya4ey")]
+position = Vector2(-48.000122, 7)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(96.99988, 20)
+zoom = Vector2(2.98, 2.98)
+
+[node name="ball" parent="." instance=ExtResource("2_jyhfs")]
+position = Vector2(73.99988, 87)
+
+[node name="walls" type="Node" parent="."]
+
+[node name="wall5" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(666.00006, 1424.9999)
+rotation = 3.1415925
+scale = Vector2(4.69, 0.972)
+
+[node name="wall2" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(463, 1453.0001)
+rotation = -1.5707964
+scale = Vector2(4.44, 0.92)
+
+[node name="wall4" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(822, 1388)
+rotation = 1.5707964
+scale = Vector2(2.67, 0.553)
+
+[node name="wall" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1004.0001, 1624)
+
+[node name="wall3" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1164.0001, 1123.0001)
+
+[node name="wall6" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(866.0001, 1401)
+rotation = 1.5707964
+
+[node name="platforms" type="Node" parent="."]
+
+[node name="basic_platform" parent="platforms" instance=ExtResource("3_tbgi4")]
+position = Vector2(632, 1538)
+
+[node name="basic_platform2" parent="platforms" instance=ExtResource("3_tbgi4")]
+position = Vector2(684, 1538)
+
+[node name="basic_platform3" parent="platforms" instance=ExtResource("3_tbgi4")]
+position = Vector2(738, 1538)
+
+[node name="basic_platform4" parent="platforms" instance=ExtResource("3_tbgi4")]
+position = Vector2(794, 1538)
+
+[node name="basic_platform5" parent="platforms" instance=ExtResource("11_eb6dy")]
+position = Vector2(762, 1561)
+
+[node name="basic_platform_launch" parent="platforms" instance=ExtResource("13_trceg")]
+position = Vector2(657, 1565)
+
+[node name="basic_platform6" parent="platforms" instance=ExtResource("13_a8y0u")]
+position = Vector2(705, 1577)
+
+[node name="game_manger" type="Node2D" parent="."]
+script = ExtResource("5_tbgi4")
+
+[node name="Timer" type="Timer" parent="game_manger"]
+autostart = true
+
+[node name="detector" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(-48.000122, 82)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detector"]
+position = Vector2(115.5, 57)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="charcter" parent="." instance=ExtResource("7_o6xl0")]
+position = Vector2(207.99988, 38)
+
+[node name="detector2" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(-97.00012, 135)
+script = ExtResource("11_ya4ey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detector2"]
+position = Vector2(156.25, 60.75)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="platfor_no_death" parent="." instance=ExtResource("1_jyhfs")]
+position = Vector2(69.99988, 121)
+
+[connection signal="timeout" from="game_manger/Timer" to="game_manger" method="_on_timer_timeout"]

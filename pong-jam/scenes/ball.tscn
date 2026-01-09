@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bs2a5jeoa2a57"]
+
+[ext_resource type="Script" uid="uid://djmqq8hddqf0e" path="res://scripts/ball.gd" id="1_41u45"]
+[ext_resource type="Texture2D" uid="uid://daknijdv73r0e" path="res://sprites/test4white.png" id="2_cxlvu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hgol0"]
+radius = 6.0
+
+[node name="ball" type="CharacterBody2D"]
+script = ExtResource("1_41u45")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hgol0")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_hgol0")
+
+[node name="Test4White" type="Sprite2D" parent="."]
+texture = ExtResource("2_cxlvu")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

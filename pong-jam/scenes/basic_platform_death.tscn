@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://byinog781fhc6"]
+
+[ext_resource type="Script" uid="uid://dc0s6hox406pg" path="res://scripts/kill_zone.gd" id="1_8va28"]
+[ext_resource type="Texture2D" uid="uid://bptdneark36l5" path="res://sprites/spikes.png" id="3_8va28"]
+[ext_resource type="PackedScene" uid="uid://br5kaoc7hb3u6" path="res://scenes/kill_zone.tscn" id="3_lmiyf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bn13f"]
+custom_solver_bias = 1.0
+radius = 2.9702978
+height = 15.841583
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prw04"]
+size = Vector2(14, 5)
+
+[node name="basic_platform_death" type="StaticBody2D"]
+script = ExtResource("1_8va28")
+metadata/_custom_type_script = "uid://c2vem4bp0ficp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-36, 14)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_bn13f")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-36, 14)
+rotation = 1.5707964
+scale = Vector2(1.01, 1.01)
+shape = SubResource("CapsuleShape2D_bn13f")
+
+[node name="kill_zone" parent="." instance=ExtResource("3_lmiyf")]
+position = Vector2(-60, -4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill_zone"]
+position = Vector2(24, 13.5)
+shape = SubResource("RectangleShape2D_prw04")
+
+[node name="Spikes" type="Sprite2D" parent="."]
+position = Vector2(-36, 12)
+texture = ExtResource("3_8va28")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

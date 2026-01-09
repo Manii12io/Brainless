@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcooxk6aa40mg"]
+
+[ext_resource type="Script" uid="uid://chu00arsl4p3r" path="res://scripts/area_2d.gd" id="1_dhcmp"]
+[ext_resource type="Texture2D" uid="uid://c886ea68rm8t3" path="res://sprites/icon.svg" id="2_jajkd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lkj5"]
+size = Vector2(28, 28)
+
+[node name="trophy" type="Area2D"]
+script = ExtResource("1_dhcmp")
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(0.9843137, 0.7411765, 0.3647059, 1)
+position = Vector2(-4.0000305, -3.0000153)
+scale = Vector2(0.21875, 0.21875)
+texture = ExtResource("2_jajkd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -3)
+shape = SubResource("RectangleShape2D_5lkj5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

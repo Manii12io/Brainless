@@ -1,0 +1,129 @@
+[gd_scene load_steps=13 format=3 uid="uid://c8yw2lcbhmqyk"]
+
+[ext_resource type="Script" uid="uid://dlhx1h03le4nr" path="res://scripts/charcter.gd" id="1_ij4ba"]
+[ext_resource type="Texture2D" uid="uid://byu5bi8lyi5a3" path="res://sprites/guy.png" id="2_ij4ba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3r2jr"]
+size = Vector2(9, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3r2jr"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urpcs"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_adclg"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6hn8"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8xdd"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxla2"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qeesn"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1igu"]
+atlas = ExtResource("2_ij4ba")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s254s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3r2jr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urpcs")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_adclg")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6hn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8xdd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxla2")
+}],
+"loop": false,
+"name": &"land",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeesn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1igu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeesn")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="charcter" type="CharacterBody2D"]
+script = ExtResource("1_ij4ba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -6.5)
+shape = SubResource("RectangleShape2D_3r2jr")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+
+[node name="cooldown_dash" type="Timer" parent="."]
+wait_time = 1.7999999999999998
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_s254s")
+animation = &"land"
+autoplay = "idle"
+frame = 2
+frame_progress = 1.0
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(0, -3)
+target_position = Vector2(0, 4)
+
+[node name="delay" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+
+[node name="delay_2" type="Timer" parent="."]
+wait_time = 0.9
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="cooldown_dash" to="." method="_on_cooldown_dash_timeout"]
+[connection signal="timeout" from="delay" to="." method="_on_delay_timeout"]
+[connection signal="timeout" from="delay_2" to="." method="_on_delay_2_timeout"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqud0i4o1eeq7"]
+
+[ext_resource type="Script" uid="uid://dsovfs55ey2pl" path="res://scripts/platfor_no_death.gd" id="1_wpmwa"]
+[ext_resource type="Texture2D" uid="uid://ck7ivaq1x7bai" path="res://sprites/platform_big.png" id="2_wpmwa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qg6yr"]
+size = Vector2(35, 6)
+
+[node name="platfor_no_death" type="StaticBody2D"]
+script = ExtResource("1_wpmwa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5.5, -1)
+shape = SubResource("RectangleShape2D_qg6yr")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="PlatformBig" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+texture = ExtResource("2_wpmwa")
+
+[node name="PlatformBig2" type="Sprite2D" parent="."]
+position = Vector2(-12, -1)
+texture = ExtResource("2_wpmwa")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bugrbt2aqjv3e"]
+
+[ext_resource type="Script" uid="uid://b883g1wg4o824" path="res://scripts/detector.gd" id="1_edrlx"]
+
+[node name="detector" type="Area2D"]
+script = ExtResource("1_edrlx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
