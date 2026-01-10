@@ -1,7 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://c8yw2lcbhmqyk"]
+[gd_scene load_steps=18 format=3 uid="uid://c8yw2lcbhmqyk"]
 
 [ext_resource type="Script" uid="uid://dlhx1h03le4nr" path="res://scripts/charcter.gd" id="1_ij4ba"]
 [ext_resource type="Texture2D" uid="uid://byu5bi8lyi5a3" path="res://sprites/guy.png" id="2_ij4ba"]
+[ext_resource type="Texture2D" uid="uid://bavaj0e53k3m7" path="res://sprites/heart.png" id="3_3r2jr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3r2jr"]
 size = Vector2(9, 13)
@@ -88,6 +89,45 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sitw6"]
+atlas = ExtResource("3_3r2jr")
+region = Rect2(28, 0, 14, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s254s"]
+atlas = ExtResource("3_3r2jr")
+region = Rect2(14, 0, 14, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvgfn"]
+atlas = ExtResource("3_3r2jr")
+region = Rect2(0, 0, 14, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w4cyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sitw6")
+}],
+"loop": true,
+"name": &"1 hp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s254s")
+}],
+"loop": true,
+"name": &"2 hp",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvgfn")
+}],
+"loop": true,
+"name": &"3 hp",
+"speed": 5.0
+}]
+
 [node name="charcter" type="CharacterBody2D"]
 script = ExtResource("1_ij4ba")
 
@@ -122,6 +162,13 @@ one_shot = true
 [node name="delay_2" type="Timer" parent="."]
 wait_time = 0.9
 autostart = true
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -18)
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_w4cyp")
+animation = &"3 hp"
+autoplay = "3 hp"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="cooldown_dash" to="." method="_on_cooldown_dash_timeout"]

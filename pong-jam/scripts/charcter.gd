@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+var life = 3
+var last_checkpoint: Vector2
 var playing_land = false
 var landed = true
 var dash_is_on_cooldown = false
@@ -22,6 +24,7 @@ var is_in_control = false
 var dashing = false
 #dj = double jump
 
+@onready var animated_sprite_2d_2: AnimatedSprite2D = $AnimatedSprite2D2
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var timer: Timer = $Timer
 @onready var cooldown_dash: Timer = $cooldown_dash
@@ -31,7 +34,7 @@ var dashing = false
 @onready var delay_2: Timer = $delay_2
 
 func _ready() -> void:
-	starting_position = global_position
+	last_checkpoint = global_position
 
 func switch():
 	
@@ -49,11 +52,33 @@ func launch():
 func is_player():
 	pass
 
+func respawn():
+	global_position = last_checkpoint
+	if life == 3:
+		life = 2
+		animated_sprite_2d_2.play("2 hp")
+	else:
+		if life == 2:
+			life = 1
+			animated_sprite_2d_2.play("1 hp")
+		else:
+			if life == 1:
+				get_tree().reload_current_scene()
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 	#	velocity += delta * grvity
 		velocity += get_gravity() * delta
+	
+	if life == 3:
+		animated_sprite_2d_2.play("3 hp")
+	
+	if life == 2:
+		animated_sprite_2d_2.play("2 hp")
+	
+	if life == 1:
+		animated_sprite_2d_2.play("1 hp")
 	
 	if change == false:
 		direction = 0

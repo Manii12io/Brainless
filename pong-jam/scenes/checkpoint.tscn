@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv7xhvgrfw2we"]
+
+[ext_resource type="Script" uid="uid://bj7pfh1m57k0b" path="res://scripts/checkpoint.gd" id="1_yyywg"]
+
+[node name="checkpoint" type="Area2D"]
+script = ExtResource("1_yyywg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

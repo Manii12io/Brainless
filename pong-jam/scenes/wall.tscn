@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://cr42yc3qv5inx"]
 
-[ext_resource type="Texture2D" uid="uid://c886ea68rm8t3" path="res://sprites/icon.svg" id="1_wykyb"]
+[ext_resource type="Texture2D" uid="uid://dcfpgqa6dnkgk" path="res://sprites/black.png" id="1_wykyb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y4f30"]
 size = Vector2(127.69882, 128)
@@ -14,6 +14,7 @@ position = Vector2(-0.30117702, -1.9073486e-06)
 scale = Vector2(0.9999998, 0.9999999)
 shape = SubResource("RectangleShape2D_y4f30")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(-0.30117702, -2.7743251e-06)
+[node name="Black" type="Sprite2D" parent="."]
+position = Vector2(-0.30117226, 3.2186508e-06)
+scale = Vector2(7.9811764, 7.9999995)
 texture = ExtResource("1_wykyb")

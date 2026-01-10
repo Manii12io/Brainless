@@ -1,92 +1,73 @@
-[gd_scene load_steps=15 format=3 uid="uid://drgo4vqm45ydh"]
+[gd_scene load_steps=16 format=3 uid="uid://drgo4vqm45ydh"]
 
 [ext_resource type="PackedScene" uid="uid://cl2npb2u2v0x5" path="res://scenes/text.tscn" id="1_choun"]
 [ext_resource type="PackedScene" uid="uid://bqud0i4o1eeq7" path="res://scenes/player_platform.tscn" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cr42yc3qv5inx" path="res://scenes/wall.tscn" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bs2a5jeoa2a57" path="res://scenes/ball.tscn" id="2_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://dcooxk6aa40mg" path="res://scenes/trophy.tscn" id="2_ya4ey"]
-[ext_resource type="PackedScene" uid="uid://s3oovt61qd8s" path="res://scenes/basic_platform.tscn" id="3_tbgi4"]
+[ext_resource type="Script" uid="uid://bgcldpurb3ee0" path="res://scenes/wall.gd" id="3_ya4ey"]
 [ext_resource type="Script" uid="uid://bhemrtox0okqf" path="res://scripts/game_manger.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bugrbt2aqjv3e" path="res://scenes/detector.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://c8yw2lcbhmqyk" path="res://scenes/charcter.tscn" id="7_o6xl0"]
-[ext_resource type="PackedScene" uid="uid://djhwrt5v2dg33" path="res://scenes/basic_platform_dash.tscn" id="11_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://d1kk35ceryqj7" path="res://levels/level_1.tscn" id="10_choun"]
 [ext_resource type="Script" uid="uid://cu7ubic6j5ml4" path="res://scripts/detector_2.gd" id="11_ya4ey"]
-[ext_resource type="PackedScene" uid="uid://d0r5avobm11f5" path="res://scenes/basic_platform_double_jump.tscn" id="13_a8y0u"]
-[ext_resource type="PackedScene" uid="uid://dfyhm6mte6j44" path="res://scenes/basic_platform_launch.tscn" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://byinog781fhc6" path="res://scenes/basic_platform_death.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bk2vxk3fl4dlc" path="res://scenes/shell.tscn" id="13_trceg"]
+[ext_resource type="PackedScene" uid="uid://dv7xhvgrfw2we" path="res://scenes/checkpoint.tscn" id="14_a8y0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
 size = Vector2(774.5, 21.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkv2x"]
+size = Vector2(67, 129)
+
 [node name="main" type="Node2D"]
 position = Vector2(600.0001, 1536)
 
-[node name="text" parent="." instance=ExtResource("1_choun")]
-offset_left = 55.999878
-offset_top = -59.0
-offset_right = 438.99988
-offset_bottom = 153.0
-theme_override_font_sizes/normal_font_size = 70
-text = "3"
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(51.999878, 8)
+zoom = Vector2(4.01, 4.01)
 
-[node name="trophy" parent="." instance=ExtResource("2_ya4ey")]
-position = Vector2(-48.000122, 7)
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(96.99988, 20)
-zoom = Vector2(2.98, 2.98)
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -7689.0
+offset_top = -2330.0
+offset_right = 5397.0
+offset_bottom = 4006.0
+color = Color(0.23031491, 0.23031494, 0.23031488, 1)
 
 [node name="ball" parent="." instance=ExtResource("2_jyhfs")]
 position = Vector2(73.99988, 87)
 
 [node name="walls" type="Node" parent="."]
 
-[node name="wall5" parent="walls" instance=ExtResource("1_sugp2")]
-position = Vector2(666.00006, 1424.9999)
-rotation = 3.1415925
-scale = Vector2(4.69, 0.972)
+[node name="wall" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1065, 201.00002)
+rotation = 1.5707964
+scale = Vector2(21.03, 4.358)
 
 [node name="wall2" parent="walls" instance=ExtResource("1_sugp2")]
-position = Vector2(463, 1453.0001)
-rotation = -1.5707964
-scale = Vector2(4.44, 0.92)
-
-[node name="wall4" parent="walls" instance=ExtResource("1_sugp2")]
-position = Vector2(822, 1388)
-rotation = 1.5707964
-scale = Vector2(2.67, 0.553)
-
-[node name="wall" parent="walls" instance=ExtResource("1_sugp2")]
-position = Vector2(1004.0001, 1624)
+position = Vector2(651, 1233)
+scale = Vector2(16.925, 3.507)
 
 [node name="wall3" parent="walls" instance=ExtResource("1_sugp2")]
-position = Vector2(1164.0001, 1123.0001)
-
-[node name="wall6" parent="walls" instance=ExtResource("1_sugp2")]
-position = Vector2(866.0001, 1401)
+position = Vector2(1086, 1915)
 rotation = 1.5707964
+scale = Vector2(21.03, 4.358)
 
-[node name="platforms" type="Node" parent="."]
+[node name="wall4" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1067, 2931)
+rotation = 1.5707964
+scale = Vector2(21.03, 4.358)
 
-[node name="basic_platform" parent="platforms" instance=ExtResource("3_tbgi4")]
-position = Vector2(632, 1538)
+[node name="wall5" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(460.00006, 7452.0005)
+rotation = -3.1415925
+scale = Vector2(0.584, 91.664)
 
-[node name="basic_platform2" parent="platforms" instance=ExtResource("3_tbgi4")]
-position = Vector2(684, 1538)
-
-[node name="basic_platform3" parent="platforms" instance=ExtResource("3_tbgi4")]
-position = Vector2(738, 1538)
-
-[node name="basic_platform4" parent="platforms" instance=ExtResource("3_tbgi4")]
-position = Vector2(794, 1538)
-
-[node name="basic_platform5" parent="platforms" instance=ExtResource("11_eb6dy")]
-position = Vector2(762, 1561)
-
-[node name="basic_platform_launch" parent="platforms" instance=ExtResource("13_trceg")]
-position = Vector2(657, 1565)
-
-[node name="basic_platform6" parent="platforms" instance=ExtResource("13_a8y0u")]
-position = Vector2(705, 1577)
+[node name="level_1_wall" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(460, 7321)
+rotation = -3.1415925
+scale = Vector2(0.584, 91.664)
+script = ExtResource("3_ya4ey")
 
 [node name="game_manger" type="Node2D" parent="."]
 script = ExtResource("5_tbgi4")
@@ -98,21 +79,48 @@ autostart = true
 position = Vector2(-48.000122, 82)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detector"]
-position = Vector2(115.5, 57)
+position = Vector2(151, 94)
 shape = SubResource("RectangleShape2D_o6xl0")
 
 [node name="charcter" parent="." instance=ExtResource("7_o6xl0")]
-position = Vector2(207.99988, 38)
+position = Vector2(196.99988, 46)
 
 [node name="detector2" parent="." instance=ExtResource("6_tefeu")]
 position = Vector2(-97.00012, 135)
 script = ExtResource("11_ya4ey")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detector2"]
-position = Vector2(156.25, 60.75)
+position = Vector2(133, 60)
 shape = SubResource("RectangleShape2D_o6xl0")
 
 [node name="platfor_no_death" parent="." instance=ExtResource("1_jyhfs")]
 position = Vector2(69.99988, 121)
+
+[node name="text" parent="." instance=ExtResource("1_choun")]
+offset_left = -75.00012
+offset_top = -75.0
+offset_right = 176.99988
+offset_bottom = 3.0
+theme_override_font_sizes/normal_font_size = 55
+text = "3"
+horizontal_alignment = 1
+
+[node name="checkpoint1" parent="." instance=ExtResource("14_a8y0u")]
+position = Vector2(-125.00012, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint1"]
+position = Vector2(-15, -35)
+shape = SubResource("RectangleShape2D_jkv2x")
+
+[node name="levels" type="Node" parent="."]
+
+[node name="level_1" parent="levels" instance=ExtResource("10_choun")]
+position = Vector2(611, 1535)
+
+[node name="basic_platform_death" parent="." instance=ExtResource("12_eb6dy")]
+position = Vector2(205.99988, 39)
+
+[node name="shell" parent="." instance=ExtResource("13_trceg")]
+position = Vector2(107.99988, 40)
 
 [connection signal="timeout" from="game_manger/Timer" to="game_manger" method="_on_timer_timeout"]

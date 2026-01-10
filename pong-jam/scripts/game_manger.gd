@@ -1,5 +1,6 @@
 extends Node2D
 
+var is_playing = false
 var score = 0
 var player_platform = Node
 var player = Node
@@ -20,18 +21,26 @@ func _ready() -> void:
 	label = get_node("/root/main/text")
 	start()
 	count_down()
-	annoinyg_ass_wall = get_node("/root/main/walls/wall4")
+	annoinyg_ass_wall = get_node("/root/main/walls/wall")
 
 func event_1():
 	player.switch()
 	player_platform.switch()
 	annoinyg_ass_wall.queue_free()
 
+func _process(delta: float) -> void:
+	
+	if is_playing == true:
+		get_tree().call_group("walls", "disapper")
+	
+	if is_playing == false:
+		get_tree().call_group("walls", "reapper")
+
 func give_dj():
 	player.has_dj = true
 
 func respawn():
-	player.global_position = player.starting_position
+	player.respawn()
 
 func start():
 	player.dj = false
@@ -52,11 +61,12 @@ func count_down():
 				label_1 = true
 			else:
 				if label_invisable == false:
+					label_invisable = true
 					label.visible = false
 					label.set_text("victory!")
 					ball.start_moveing()
 				else:
-					pass
+					timer.stop()
 
 func give_dash():
 	player.has_dash = true

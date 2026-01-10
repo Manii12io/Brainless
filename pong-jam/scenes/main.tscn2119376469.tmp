@@ -1,0 +1,118 @@
+[gd_scene load_steps=14 format=3 uid="uid://drgo4vqm45ydh"]
+
+[ext_resource type="PackedScene" uid="uid://cl2npb2u2v0x5" path="res://scenes/text.tscn" id="1_choun"]
+[ext_resource type="PackedScene" uid="uid://bqud0i4o1eeq7" path="res://scenes/player_platform.tscn" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cr42yc3qv5inx" path="res://scenes/wall.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bs2a5jeoa2a57" path="res://scenes/ball.tscn" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://bgcldpurb3ee0" path="res://scenes/wall.gd" id="3_ya4ey"]
+[ext_resource type="Script" uid="uid://bhemrtox0okqf" path="res://scripts/game_manger.gd" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bugrbt2aqjv3e" path="res://scenes/detector.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://c8yw2lcbhmqyk" path="res://scenes/charcter.tscn" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://d1kk35ceryqj7" path="res://levels/level_1.tscn" id="10_choun"]
+[ext_resource type="Script" uid="uid://cu7ubic6j5ml4" path="res://scripts/detector_2.gd" id="11_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dv7xhvgrfw2we" path="res://scenes/checkpoint.tscn" id="14_a8y0u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(774.5, 21.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkv2x"]
+size = Vector2(67, 129)
+
+[node name="main" type="Node2D"]
+position = Vector2(600.0001, 1536)
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(51.999878, 8)
+zoom = Vector2(4.01, 4.01)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -7689.0
+offset_top = -2330.0
+offset_right = 5397.0
+offset_bottom = 4006.0
+color = Color(0.23031491, 0.23031494, 0.23031488, 1)
+
+[node name="ball" parent="." instance=ExtResource("2_jyhfs")]
+position = Vector2(73.99988, 87)
+
+[node name="walls" type="Node" parent="."]
+
+[node name="wall" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1065, 201.00002)
+rotation = 1.5707964
+scale = Vector2(21.03, 4.358)
+
+[node name="wall2" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(651, 1233)
+scale = Vector2(16.925, 3.507)
+
+[node name="wall3" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1086, 1915)
+rotation = 1.5707964
+scale = Vector2(21.03, 4.358)
+
+[node name="wall4" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(1067, 2931)
+rotation = 1.5707964
+scale = Vector2(21.03, 4.358)
+
+[node name="wall5" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(460.00006, 7452.0005)
+rotation = -3.1415925
+scale = Vector2(0.584, 91.664)
+
+[node name="level_1_wall" parent="walls" instance=ExtResource("1_sugp2")]
+position = Vector2(460, 7321)
+rotation = -3.1415925
+scale = Vector2(0.584, 91.664)
+script = ExtResource("3_ya4ey")
+
+[node name="game_manger" type="Node2D" parent="."]
+script = ExtResource("5_tbgi4")
+
+[node name="Timer" type="Timer" parent="game_manger"]
+autostart = true
+
+[node name="detector" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(-48.000122, 82)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detector"]
+position = Vector2(151, 94)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="charcter" parent="." instance=ExtResource("7_o6xl0")]
+position = Vector2(196.99988, 46)
+
+[node name="detector2" parent="." instance=ExtResource("6_tefeu")]
+position = Vector2(-97.00012, 135)
+script = ExtResource("11_ya4ey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detector2"]
+position = Vector2(133, 60)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="platfor_no_death" parent="." instance=ExtResource("1_jyhfs")]
+position = Vector2(69.99988, 121)
+
+[node name="text" parent="." instance=ExtResource("1_choun")]
+offset_left = -75.00012
+offset_top = -75.0
+offset_right = 176.99988
+offset_bottom = 3.0
+theme_override_font_sizes/normal_font_size = 55
+text = "3"
+horizontal_alignment = 1
+
+[node name="checkpoint1" parent="." instance=ExtResource("14_a8y0u")]
+position = Vector2(-125.00012, 21)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="checkpoint1"]
+position = Vector2(-15, -35)
+shape = SubResource("RectangleShape2D_jkv2x")
+
+[node name="levels" type="Node" parent="."]
+
+[node name="level_1" parent="levels" instance=ExtResource("10_choun")]
+position = Vector2(611, 1535)
+
+[connection signal="timeout" from="game_manger/Timer" to="game_manger" method="_on_timer_timeout"]
