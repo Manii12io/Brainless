@@ -1,0 +1,95 @@
+[gd_scene load_steps=7 format=3 uid="uid://vbxs1oulm3s2"]
+
+[ext_resource type="PackedScene" uid="uid://cr42yc3qv5inx" path="res://scenes/wall.tscn" id="1_0edvj"]
+[ext_resource type="PackedScene" uid="uid://c8yw2lcbhmqyk" path="res://scenes/charcter.tscn" id="2_y0fdl"]
+[ext_resource type="PackedScene" uid="uid://s3oovt61qd8s" path="res://scenes/basic_platform.tscn" id="3_kobk0"]
+[ext_resource type="PackedScene" uid="uid://byinog781fhc6" path="res://scenes/basic_platform_death.tscn" id="4_ujahh"]
+[ext_resource type="PackedScene" uid="uid://dfyhm6mte6j44" path="res://scenes/basic_platform_launch.tscn" id="5_vpwe0"]
+[ext_resource type="PackedScene" uid="uid://bk2vxk3fl4dlc" path="res://scenes/shell.tscn" id="6_dium6"]
+
+[node name="liad_level_1" type="Node2D"]
+
+[node name="charcter" parent="." instance=ExtResource("2_y0fdl")]
+position = Vector2(640, -24)
+
+[node name="Camera2D" type="Camera2D" parent="charcter"]
+zoom = Vector2(3.615, 3.615)
+
+[node name="platforms" type="Node" parent="."]
+
+[node name="basic_platform" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(468, 34)
+
+[node name="basic_platform2" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(498, 34)
+
+[node name="basic_platform3" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(528, 34)
+
+[node name="basic_platform4" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(559, 34)
+
+[node name="basic_platform5" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(591, 34)
+
+[node name="basic_platform6" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(621, 34)
+
+[node name="basic_platform7" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(649, 33)
+
+[node name="basic_platform_death" parent="platforms" instance=ExtResource("4_ujahh")]
+position = Vector2(454, -82)
+
+[node name="basic_platform_launch" parent="platforms" instance=ExtResource("5_vpwe0")]
+position = Vector2(483, -31)
+
+[node name="basic_platform_launch2" parent="platforms" instance=ExtResource("5_vpwe0")]
+position = Vector2(543, 3)
+
+[node name="basic_platform8" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(606, 21)
+
+[node name="basic_platform9" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(574, 21)
+
+[node name="basic_platform11" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(630, -4)
+
+[node name="basic_platform12" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(483, 49)
+
+[node name="basic_platform13" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(512, 49)
+
+[node name="basic_platform14" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(544, 49)
+
+[node name="basic_platform15" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(576, 50)
+
+[node name="basic_platform_death2" parent="platforms" instance=ExtResource("4_ujahh")]
+position = Vector2(592, 1)
+
+[node name="basic_platform10" parent="platforms" instance=ExtResource("3_kobk0")]
+position = Vector2(511, -12)
+
+[node name="shell" parent="platforms" instance=ExtResource("6_dium6")]
+position = Vector2(572, 20.5)
+
+[node name="shell2" parent="platforms" instance=ExtResource("6_dium6")]
+position = Vector2(604, 20.5)
+
+[node name="walls" type="Node" parent="."]
+
+[node name="wall" parent="walls" instance=ExtResource("1_0edvj")]
+position = Vector2(296, 136)
+scale = Vector2(9, 0.688)
+
+[node name="wall2" parent="walls" instance=ExtResource("1_0edvj")]
+position = Vector2(366.00003, 138.00002)
+rotation = 1.5707964
+
+[node name="wall3" parent="walls" instance=ExtResource("1_0edvj")]
+position = Vector2(678, 189.00002)
+rotation = 1.5707964
