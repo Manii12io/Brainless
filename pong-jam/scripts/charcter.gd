@@ -19,8 +19,8 @@ var direction = null
 var grvity = -5
 var jumped = false
 var has_dash = true
-var has_dj = false
-var is_in_control = false
+var has_dj = true
+var is_in_control = true
 var dashing = false
 #dj = double jump
 
