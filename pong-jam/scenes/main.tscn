@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://drgo4vqm45ydh"]
+[gd_scene load_steps=14 format=3 uid="uid://drgo4vqm45ydh"]
 
 [ext_resource type="PackedScene" uid="uid://cl2npb2u2v0x5" path="res://scenes/text.tscn" id="1_choun"]
 [ext_resource type="PackedScene" uid="uid://bqud0i4o1eeq7" path="res://scenes/player_platform.tscn" id="1_jyhfs"]
@@ -8,10 +8,8 @@
 [ext_resource type="Script" uid="uid://bhemrtox0okqf" path="res://scripts/game_manger.gd" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bugrbt2aqjv3e" path="res://scenes/detector.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://c8yw2lcbhmqyk" path="res://scenes/charcter.tscn" id="7_o6xl0"]
-[ext_resource type="PackedScene" uid="uid://d1kk35ceryqj7" path="res://levels/level_1.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://cci4ol4hr4eb6" path="res://levels/level_4.tscn" id="11_eb6dy"]
 [ext_resource type="Script" uid="uid://cu7ubic6j5ml4" path="res://scripts/detector_2.gd" id="11_ya4ey"]
-[ext_resource type="PackedScene" uid="uid://byinog781fhc6" path="res://scenes/basic_platform_death.tscn" id="12_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://bk2vxk3fl4dlc" path="res://scenes/shell.tscn" id="13_trceg"]
 [ext_resource type="PackedScene" uid="uid://dv7xhvgrfw2we" path="res://scenes/checkpoint.tscn" id="14_a8y0u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
@@ -25,7 +23,8 @@ position = Vector2(600.0001, 1536)
 
 [node name="Camera" type="Camera2D" parent="."]
 position = Vector2(51.999878, 8)
-zoom = Vector2(4.01, 4.01)
+scale = Vector2(15.960001, 1)
+zoom = Vector2(2.6, 2.6)
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = -7689.0
@@ -114,13 +113,6 @@ shape = SubResource("RectangleShape2D_jkv2x")
 
 [node name="levels" type="Node" parent="."]
 
-[node name="level_1" parent="levels" instance=ExtResource("10_choun")]
-position = Vector2(611, 1535)
-
-[node name="basic_platform_death" parent="." instance=ExtResource("12_eb6dy")]
-position = Vector2(205.99988, 39)
-
-[node name="shell" parent="." instance=ExtResource("13_trceg")]
-position = Vector2(107.99988, 40)
+[node name="level_4" parent="levels" instance=ExtResource("11_eb6dy")]
 
 [connection signal="timeout" from="game_manger/Timer" to="game_manger" method="_on_timer_timeout"]

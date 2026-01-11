@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3 uid="uid://cci4ol4hr4eb6"]
+
+[ext_resource type="PackedScene" uid="uid://dfyhm6mte6j44" path="res://scenes/basic_platform_launch.tscn" id="1_fwt2v"]
+
+[node name="level_4" type="Node2D"]
+
+[node name="platforms" type="Node" parent="."]
+
+[node name="basic_platform_launch" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(568, 1568)
+
+[node name="basic_platform_launch2" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(579, 1556)
+
+[node name="basic_platform_launch3" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(590, 1568)
+
+[node name="basic_platform_launch4" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(601, 1556)
+
+[node name="basic_platform_launch5" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(612, 1568)
+
+[node name="basic_platform_launch6" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(623, 1556)
+
+[node name="basic_platform_launch7" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(634, 1568)
+
+[node name="basic_platform_launch8" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(645, 1556)
+
+[node name="basic_platform_launch9" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(656, 1568)
+
+[node name="basic_platform_launch10" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(667, 1556)
+
+[node name="basic_platform_launch11" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(678, 1568)
+
+[node name="basic_platform_launch12" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(689, 1556)
+
+[node name="basic_platform_launch13" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(699, 1568)
+
+[node name="basic_platform_launch14" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(710, 1556)
+
+[node name="basic_platform_launch15" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(721, 1568)
+
+[node name="basic_platform_launch16" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(732, 1556)
+
+[node name="basic_platform_launch17" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(742, 1568)
+
+[node name="basic_platform_launch18" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(753, 1556)
+
+[node name="basic_platform_launch19" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(764, 1568)
+
+[node name="basic_platform_launch20" parent="." instance=ExtResource("1_fwt2v")]
+position = Vector2(775, 1556)

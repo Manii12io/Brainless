@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxfmvmk3oiy86"]
+
+[ext_resource type="PackedScene" uid="uid://s3oovt61qd8s" path="res://scenes/basic_platform.tscn" id="1_hldmh"]
+[ext_resource type="PackedScene" uid="uid://djhwrt5v2dg33" path="res://scenes/basic_platform_dash.tscn" id="2_hldmh"]
+
+[node name="level_3" type="Node2D"]
+
+[node name="platforms" type="Node" parent="."]
+
+[node name="basic_platform" parent="platforms" instance=ExtResource("1_hldmh")]
+position = Vector2(591, 1568)
+
+[node name="basic_platform31" parent="platforms" instance=ExtResource("1_hldmh")]
+position = Vector2(569, 1568)
+
+[node name="basic_platform2" parent="platforms" instance=ExtResource("1_hldmh")]
+position = Vector2(613, 1568)
+
+[node name="basic_platform10" parent="platforms" instance=ExtResource("1_hldmh")]
+position = Vector2(761, 1568)
+
+[node name="basic_platform9" parent="platforms" instance=ExtResource("1_hldmh")]
+position = Vector2(740, 1568)
+
+[node name="basic_platform8" parent="platforms" instance=ExtResource("1_hldmh")]
+position = Vector2(719, 1568)
+
+[node name="basic_platform4" parent="platforms" instance=ExtResource("2_hldmh")]
+position = Vector2(658, 1601)

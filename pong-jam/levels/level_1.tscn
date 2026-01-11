@@ -1,34 +1,103 @@
-[gd_scene load_steps=5 format=3 uid="uid://d1kk35ceryqj7"]
+[gd_scene load_steps=2 format=3 uid="uid://d1kk35ceryqj7"]
 
 [ext_resource type="PackedScene" uid="uid://s3oovt61qd8s" path="res://scenes/basic_platform.tscn" id="1_kx6l7"]
-[ext_resource type="PackedScene" uid="uid://djhwrt5v2dg33" path="res://scenes/basic_platform_dash.tscn" id="2_n46q3"]
-[ext_resource type="PackedScene" uid="uid://dfyhm6mte6j44" path="res://scenes/basic_platform_launch.tscn" id="3_btoec"]
-[ext_resource type="PackedScene" uid="uid://d0r5avobm11f5" path="res://scenes/basic_platform_double_jump.tscn" id="4_gwceb"]
 
 [node name="level_1" type="Node2D"]
 
 [node name="platforms" type="Node" parent="."]
 
 [node name="basic_platform" parent="platforms" instance=ExtResource("1_kx6l7")]
-position = Vector2(582, 1557)
+position = Vector2(591, 1568)
 
 [node name="basic_platform2" parent="platforms" instance=ExtResource("1_kx6l7")]
-position = Vector2(684, 1538)
+position = Vector2(613, 1568)
 
 [node name="basic_platform3" parent="platforms" instance=ExtResource("1_kx6l7")]
-position = Vector2(738, 1538)
+position = Vector2(635, 1568)
 
 [node name="basic_platform4" parent="platforms" instance=ExtResource("1_kx6l7")]
-position = Vector2(794, 1538)
+position = Vector2(657, 1568)
 
-[node name="basic_platform5" parent="platforms" instance=ExtResource("2_n46q3")]
-position = Vector2(762, 1561)
+[node name="basic_platform5" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(679, 1568)
 
-[node name="basic_platform_launch" parent="platforms" instance=ExtResource("3_btoec")]
-position = Vector2(657, 1565)
-
-[node name="basic_platform6" parent="platforms" instance=ExtResource("4_gwceb")]
-position = Vector2(705, 1577)
+[node name="basic_platform6" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(700, 1568)
 
 [node name="basic_platform7" parent="platforms" instance=ExtResource("1_kx6l7")]
-position = Vector2(1214, 3095)
+position = Vector2(720, 1568)
+
+[node name="basic_platform8" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(740, 1568)
+
+[node name="basic_platform9" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(761, 1568)
+
+[node name="basic_platform10" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(782, 1568)
+
+[node name="basic_platform11" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(602, 1556)
+
+[node name="basic_platform12" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(624, 1556)
+
+[node name="basic_platform13" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(646, 1556)
+
+[node name="basic_platform14" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(668, 1556)
+
+[node name="basic_platform15" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(690, 1556)
+
+[node name="basic_platform16" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(711, 1556)
+
+[node name="basic_platform17" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(731, 1556)
+
+[node name="basic_platform18" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(751, 1556)
+
+[node name="basic_platform19" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(772, 1556)
+
+[node name="basic_platform20" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(793, 1556)
+
+[node name="basic_platform21" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(602, 1556)
+
+[node name="basic_platform31" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(569, 1568)
+
+[node name="basic_platform32" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(580, 1556)
+
+[node name="basic_platform22" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(624, 1556)
+
+[node name="basic_platform23" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(646, 1556)
+
+[node name="basic_platform24" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(668, 1556)
+
+[node name="basic_platform25" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(690, 1556)
+
+[node name="basic_platform26" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(711, 1556)
+
+[node name="basic_platform27" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(731, 1556)
+
+[node name="basic_platform28" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(751, 1556)
+
+[node name="basic_platform29" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(772, 1556)
+
+[node name="basic_platform30" parent="platforms" instance=ExtResource("1_kx6l7")]
+position = Vector2(793, 1556)
